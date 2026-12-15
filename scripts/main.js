@@ -1,1 +1,3 @@
-console.log("Script Connected");
+import { getCountries } from "./api.js";
+
+getCountries();
