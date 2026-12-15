@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+}
+
+main {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --bg-light: #ffffff;
+  --bg-dark: #0b1120;
+  --bg-secondary-light: #f8fafc;
+  --bg-secondary-dark: #1e293b;
+  --text-light: #121212;
+  --text-dark: #e2e8f0;
+  --error: #b50f23;
+}
