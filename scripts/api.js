@@ -25,7 +25,7 @@ export async function getCountries() {
     }
     const data = await response.json();
 
-    // console.log(data.map((country) => countryData(country)));
+    // console.table(data.map((country) => countryData(country)));
 
     return data.map((country) => countryData(country));
   } catch (error) {
