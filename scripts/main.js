@@ -1,3 +1,5 @@
 import { getCountries } from "./api.js";
 
-getCountries();
+const countries = await getCountries();
+
+console.log(countries);
