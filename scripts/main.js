@@ -1,5 +1,5 @@
 import { getCountries } from "./api.js";
-import { searchCountries } from "./search.js";
+import { searchCountries, regionFilter } from "./search.js";
 
 // const countries = await getCountries();
 // console.log([...new Set(countries.map((country) => country.region))]);
@@ -9,6 +9,7 @@ const list = document.getElementById("countries-list");
 const loading = document.getElementById("loading");
 const errorMessage = document.getElementById("error-message");
 const searchInput = document.getElementById("search");
+const regionSelect = document.getElementById("region-filter");
 
 let allCountries = [];
 
@@ -49,8 +50,9 @@ function renderCountries(countries) {
   list.innerHTML = countryList;
 }
 
-function applySearch() {
-  const result = searchCountries(allCountries, searchInput.value);
+function applyFilters() {
+  let result = searchCountries(allCountries, searchInput.value);
+  result = regionFilter(result, regionSelect.value);
 
   if (result.length === 0) {
     errorMessage.textContent = "No Countries Found";
@@ -66,7 +68,8 @@ async function main() {
     renderCountries(allCountries);
     loading.classList.toggle("visually-hidden");
 
-    searchInput.addEventListener("input", applySearch);
+    searchInput.addEventListener("input", applyFilters);
+    regionSelect.addEventListener("change", applyFilters);
   } catch (error) {
     errorMessage.textContent = "Could not load countries. Please try again later.";
   }

@@ -10,3 +10,10 @@ export function searchCountries(countries, searchText) {
 
   return result;
 }
+
+export function regionFilter(countries, region) {
+  if (region === "") {
+    return countries;
+  }
+  return countries.filter((country) => country.region === region);
+}
