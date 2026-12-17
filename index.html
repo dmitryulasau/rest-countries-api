@@ -29,7 +29,7 @@
   <body class="d-flexjustify-content-center">
     <div class="container">
       <!-- HEADER -->
-      <header class="header d-flex p-4 justify-content-between">
+      <header class="header d-flex p-4 justify-content-between mb-6">
         <a href="./index.html" class="d-flex align-items-center gap-4">
           <img src="./assets/icon-globe.png" alt="Globe Icon" width="48" />
           <p class="fw-bold fs-xl">Countries Explorer</p>
@@ -49,6 +49,30 @@
           </svg>
         </div>
       </header>
+      <main>
+        <section class="search d-flex">
+          <form class="hstack gap-2" role="search">
+            <input class="form-control w-50" type="search" placeholder="Search" aria-label="Search" />
+            <button class="btn-solid btn-icon theme-secondary" type="submit">
+              <svg class="bi icon-search" width="16" height="16"><use href="./assets/sprite.svg#icon-search" /></svg>
+            </button>
+          </form>
+
+          <div class="form-field">
+            <select class="form-control" id="filter-by-region">
+              <option>Filter by Region</option>
+              <option value="asia">Asia</option>
+              <option value="europe">Europe</option>
+              <option value="africa">Africa</option>
+              <option value="oceania">Oceania</option>
+              <option value="americas">Americas</option>
+              <option value="polar">Polar</option>
+              <option value="antarctic-ocean">Antarctic Ocean</option>
+              <option value="antarctic">Antarctic</option>
+            </select>
+          </div>
+        </section>
+      </main>
     </div>
   </body>
 </html>
