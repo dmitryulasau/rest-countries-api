@@ -1,0 +1,10 @@
+.flag {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
+.card {
+  background-color: var(--bg-card-light);
+}

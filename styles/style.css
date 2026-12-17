@@ -1,9 +1,22 @@
+:root {
+  /* Colors */
+  --bg-light: #f4f7fa;
+  --bg-dark: #0b1120;
+  --bg-card-light: #dee2e6;
+  --bg-secondary-light: #f8fafc;
+  --bg-secondary-dark: #1e293b;
+  --text-light: #121212;
+  --text-dark: #e2e8f0;
+  --error: #b50f23;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   font-family: "Roboto", sans-serif;
+  background-color: var(--bg-light);
 }
 
 main {
@@ -24,19 +37,4 @@ a {
 
 ul {
   list-style-type: none;
-}
-
-:root {
-  /* Colors */
-  --bg-light: #ffffff;
-  --bg-dark: #0b1120;
-  --bg-secondary-light: #f8fafc;
-  --bg-secondary-dark: #1e293b;
-  --text-light: #121212;
-  --text-dark: #e2e8f0;
-  --error: #b50f23;
-}
-
-.card-img {
-  outline: none;
 }

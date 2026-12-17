@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="./styles/header.css" />
     <link rel="stylesheet" href="./styles/main.css" />
     <link rel="stylesheet" href="./styles/icons.css" />
+    <link rel="stylesheet" href="./styles/card.css" />
     <!-- SCRIPT -->
     <script type="module" src="./scripts/main.js" defer></script>
     <!-- FAVICON -->
@@ -73,10 +74,17 @@
       </section>
 
       <!-- COUNTRIES CARDS -->
-      <section class="">
-        <!-- CARD EXAMPLE -->
+      <section class="d-flex flex-column">
+        <button id="loading" class="btn-subtle theme-secondary align-self-center mb-6" type="button" disabled>
+          <span class="spinner-border" aria-hidden="true"></span>
+          <span role="status">Countries are loading…</span>
+        </button>
+
+        <p id="error-message" class="text-center fg-danger fs-lg" aria-live="polite"></p>
+
         <ul id="countries-list" class="grid justify-items-center card-list p-0">
-          <li class="g-col-12 sm:g-col-6 md:g-col-4 xl:g-col-3">
+          <!-- CARD EXAMPLE -->
+          <!-- <li class="g-col-12 sm:g-col-6 md:g-col-4 xl:g-col-3">
             <a href="#" class="card shadow-sm country-card h-100">
               <div class="card-body">
                 <img src="https://flagcdn.com/by.svg" class="card-img border-0" alt="Flag of Belarus" loading="lazy" />
@@ -97,7 +105,7 @@
                 </ul>
               </div>
             </a>
-          </li>
+          </li> -->
         </ul>
       </section>
     </main>
