@@ -1,4 +1,5 @@
 import { getCountries } from "./api.js";
+import { searchCountries } from "./search.js";
 
 // const countries = await getCountries();
 // console.log([...new Set(countries.map((country) => country.region))]);
@@ -7,7 +8,7 @@ import { getCountries } from "./api.js";
 const list = document.getElementById("countries-list");
 const loading = document.getElementById("loading");
 const errorMessage = document.getElementById("error-message");
-// console.log(list);
+const searchInput = document.getElementById("search");
 
 let allCountries = [];
 
@@ -48,11 +49,24 @@ function renderCountries(countries) {
   list.innerHTML = countryList;
 }
 
+function applySearch() {
+  const result = searchCountries(allCountries, searchInput.value);
+
+  if (result.length === 0) {
+    errorMessage.textContent = "No Countries Found";
+  } else {
+    errorMessage.textContent = "";
+  }
+  renderCountries(result);
+}
+
 async function main() {
   try {
     allCountries = await getCountries();
     renderCountries(allCountries);
     loading.classList.toggle("visually-hidden");
+
+    searchInput.addEventListener("input", applySearch);
   } catch (error) {
     errorMessage.textContent = "Could not load countries. Please try again later.";
   }
