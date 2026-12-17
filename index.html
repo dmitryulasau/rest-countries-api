@@ -27,13 +27,13 @@
     <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
     <title>REST Countries API</title>
   </head>
-  <body class="d-flexjustify-content-center">
+  <body>
     <!-- HEADER -->
     <header class="header">
       <div class="container d-flex py-6 justify-content-between border-bottom">
         <a href="./index.html" class="d-flex align-items-center gap-4">
           <img src="./assets/icon-globe.png" alt="Globe Icon" width="48" />
-          <p class="fw-bold fs-xl">Countries Explorer</p>
+          <h1 class="fw-bold fs-xl">Countries Explorer</h1>
         </a>
 
         <div class="d-flex align-items-center gap-4">
@@ -42,7 +42,7 @@
           </svg>
           <div class="form-field">
             <div class="switch switch-lg">
-              <input type="checkbox" value="" id="switchSizeLg" role="switch" switch />
+              <input type="checkbox" value="" id="theme-toggle" role="switch" switch aria-label="Toggle dark mode" />
             </div>
           </div>
           <svg class="icon-theme" aria-hidden="true">
@@ -53,59 +53,52 @@
     </header>
     <main class="main container py-10">
       <!-- SEARCH -->
-      <section class="search d-flex mb-6">
-        <form class="hstack gap-2" role="search">
-          <input class="form-control w-75" type="search" placeholder="Search" aria-label="Search" />
-          <button class="btn-solid btn-icon theme-secondary" type="submit">
-            <svg class="bi icon-search" width="16" height="16"><use href="./assets/sprite.svg#icon-search" /></svg>
-          </button>
-        </form>
+      <section class="d-flex gap-3 mb-6" aria-label="Search and filter">
+        <input
+          id="search"
+          class="form-control"
+          type="search"
+          placeholder="Search for a country..."
+          aria-label="Search for a country"
+        />
 
-        <div class="form-field">
-          <select class="form-control" id="filter-by-region">
-            <option>Filter by Region</option>
-            <option value="asia">Asia</option>
-            <option value="europe">Europe</option>
-            <option value="africa">Africa</option>
-            <option value="oceania">Oceania</option>
-            <option value="americas">Americas</option>
-            <option value="polar">Polar</option>
-            <option value="antarctic-ocean">Antarctic Ocean</option>
-            <option value="antarctic">Antarctic</option>
-          </select>
-        </div>
+        <select id="region-filter" class="form-control" aria-label="Filter by region">
+          <option value="">Filter by Region</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
       </section>
 
       <!-- COUNTRIES CARDS -->
-      <section class="grid justify-items-center">
+      <section class="">
         <!-- CARD EXAMPLE -->
-        <div class="card shadow-sm g-col-12 sm:g-col-6 md:g-col-4 xl:g-col-3" style="width: 18rem">
-          <div class="card-body">
-            <img src="https://flagcdn.com/by.svg" class="card-img border-0" alt="Belarus Country Flag" />
-            <h3 class="mt-2 mb-0 fw-bold">Belarus</h3>
-            <ul class="info-wrapper p-0 d-flex flex-column gap-3">
-              <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
-                <svg class="icon-theme" aria-hidden="true">
-                  <use href="./assets/sprite.svg#icon-population" />
-                </svg>
-                <span>Population: </span><span class="population fw-normal">9398861</span>
-              </li>
-              <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
-                <svg class="icon-theme" aria-hidden="true">
-                  <use href="./assets/sprite.svg#icon-region" />
-                </svg>
-                <span>Region: </span><span class="population fw-normal">Europe</span>
-              </li>
-              <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
-                <svg class="icon-theme" aria-hidden="true">
-                  <use href="./assets/sprite.svg#icon-capital" />
-                </svg>
-                <span>Capital: </span><span class="capital fw-normal">Minsk</span>
-              </li>
-            </ul>
-            <a href="#" class="btn">See more</a>
-          </div>
-        </div>
+        <ul id="countries-list" class="grid justify-items-center card-list p-0">
+          <li class="g-col-12 sm:g-col-6 md:g-col-4 xl:g-col-3">
+            <a href="#" class="card shadow-sm country-card h-100">
+              <div class="card-body">
+                <img src="https://flagcdn.com/by.svg" class="card-img border-0" alt="Flag of Belarus" loading="lazy" />
+                <h2 class="mt-2 mb-0 fw-bold">Belarus</h2>
+                <ul class="info-wrapper p-0 d-flex flex-column gap-3">
+                  <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
+                    <svg class="icon-theme" aria-hidden="true"><use href="./assets/sprite.svg#icon-population" /></svg>
+                    <span>Population: </span><span class="fw-normal">9,398,861</span>
+                  </li>
+                  <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
+                    <svg class="icon-theme" aria-hidden="true"><use href="./assets/sprite.svg#icon-region" /></svg>
+                    <span>Region: </span><span class="fw-normal">Europe</span>
+                  </li>
+                  <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
+                    <svg class="icon-theme" aria-hidden="true"><use href="./assets/sprite.svg#icon-capital" /></svg>
+                    <span>Capital: </span><span class="fw-normal">Minsk</span>
+                  </li>
+                </ul>
+              </div>
+            </a>
+          </li>
+        </ul>
       </section>
     </main>
   </body>
