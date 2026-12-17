@@ -19,6 +19,7 @@
     <!-- CSS -->
     <link rel="stylesheet" href="./styles/style.css" />
     <link rel="stylesheet" href="./styles/header.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
     <link rel="stylesheet" href="./styles/icons.css" />
     <!-- SCRIPT -->
     <script type="module" src="./scripts/main.js" defer></script>
@@ -27,9 +28,9 @@
     <title>REST Countries API</title>
   </head>
   <body class="d-flexjustify-content-center">
-    <div class="container">
-      <!-- HEADER -->
-      <header class="header d-flex p-4 justify-content-between mb-6">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container d-flex py-6 justify-content-between border-bottom">
         <a href="./index.html" class="d-flex align-items-center gap-4">
           <img src="./assets/icon-globe.png" alt="Globe Icon" width="48" />
           <p class="fw-bold fs-xl">Countries Explorer</p>
@@ -48,31 +49,64 @@
             <use href="./assets/sprite.svg#icon-dark" />
           </svg>
         </div>
-      </header>
-      <main>
-        <section class="search d-flex">
-          <form class="hstack gap-2" role="search">
-            <input class="form-control w-50" type="search" placeholder="Search" aria-label="Search" />
-            <button class="btn-solid btn-icon theme-secondary" type="submit">
-              <svg class="bi icon-search" width="16" height="16"><use href="./assets/sprite.svg#icon-search" /></svg>
-            </button>
-          </form>
+      </div>
+    </header>
+    <main class="main container py-10">
+      <!-- SEARCH -->
+      <section class="search d-flex mb-6">
+        <form class="hstack gap-2" role="search">
+          <input class="form-control w-75" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn-solid btn-icon theme-secondary" type="submit">
+            <svg class="bi icon-search" width="16" height="16"><use href="./assets/sprite.svg#icon-search" /></svg>
+          </button>
+        </form>
 
-          <div class="form-field">
-            <select class="form-control" id="filter-by-region">
-              <option>Filter by Region</option>
-              <option value="asia">Asia</option>
-              <option value="europe">Europe</option>
-              <option value="africa">Africa</option>
-              <option value="oceania">Oceania</option>
-              <option value="americas">Americas</option>
-              <option value="polar">Polar</option>
-              <option value="antarctic-ocean">Antarctic Ocean</option>
-              <option value="antarctic">Antarctic</option>
-            </select>
+        <div class="form-field">
+          <select class="form-control" id="filter-by-region">
+            <option>Filter by Region</option>
+            <option value="asia">Asia</option>
+            <option value="europe">Europe</option>
+            <option value="africa">Africa</option>
+            <option value="oceania">Oceania</option>
+            <option value="americas">Americas</option>
+            <option value="polar">Polar</option>
+            <option value="antarctic-ocean">Antarctic Ocean</option>
+            <option value="antarctic">Antarctic</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- COUNTRIES CARDS -->
+      <section class="grid justify-items-center">
+        <!-- CARD EXAMPLE -->
+        <div class="card shadow-sm g-col-12 sm:g-col-6 md:g-col-4 xl:g-col-3" style="width: 18rem">
+          <div class="card-body">
+            <img src="https://flagcdn.com/by.svg" class="card-img border-0" alt="Belarus Country Flag" />
+            <h3 class="mt-2 mb-0 fw-bold">Belarus</h3>
+            <ul class="info-wrapper p-0 d-flex flex-column gap-3">
+              <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
+                <svg class="icon-theme" aria-hidden="true">
+                  <use href="./assets/sprite.svg#icon-population" />
+                </svg>
+                <span>Population: </span><span class="population fw-normal">9398861</span>
+              </li>
+              <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
+                <svg class="icon-theme" aria-hidden="true">
+                  <use href="./assets/sprite.svg#icon-region" />
+                </svg>
+                <span>Region: </span><span class="population fw-normal">Europe</span>
+              </li>
+              <li class="card-text fg-2 fw-bold d-flex align-items-center gap-2">
+                <svg class="icon-theme" aria-hidden="true">
+                  <use href="./assets/sprite.svg#icon-capital" />
+                </svg>
+                <span>Capital: </span><span class="capital fw-normal">Minsk</span>
+              </li>
+            </ul>
+            <a href="#" class="btn">See more</a>
           </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      </section>
+    </main>
   </body>
 </html>
