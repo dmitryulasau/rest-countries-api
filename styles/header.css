@@ -1,0 +1,10 @@
+.north-pole {
+  display: none;
+  letter-spacing: 4px;
+}
+
+@media (min-width: 992px) {
+  .north-pole {
+    display: block;
+  }
+}

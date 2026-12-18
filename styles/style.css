@@ -8,7 +8,7 @@
 
 [data-bs-theme="dark"] {
   --page-bg: #212529;
-  --card-bg: #2c3236;
+  --card-bg: #131415;
   --text-color: #f1f5f9;
   --bg-hover: #495057;
 }
@@ -53,3 +53,16 @@ ul {
 #theme-toggle {
   cursor: pointer;
 }
+
+
+.header-bg {
+  background-image: url("../assets/bg-light.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[data-bs-theme="dark"] .header-bg {
+  background-image: url("../assets/bg-dark.png");
+}
+
