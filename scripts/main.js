@@ -78,7 +78,7 @@ function renderCountryDetails(country) {
       const border = allCountries.find((item) => item.code === code);
       const name = border ? border.name : code;
       const emoji = border ? border.flagemoji : "";
-      borders += `<li><button type="button" class="btn-solid theme-inverse" data-border-code="${code}">${emoji} ${name}</button></li>`;
+      borders += `<li><button type="button" class="btn-solid theme-inverse hover-lift" data-border-code="${code}">${emoji} ${name}</button></li>`;
     }
   }
 
