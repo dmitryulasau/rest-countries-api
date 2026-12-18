@@ -16,3 +16,8 @@
   outline: 3px #6fc7ff solid;
   background-color: #f1f3f5;
 }
+
+.card--details:hover {
+  outline: none;
+  background-color: var(--bg-card-light);
+}

@@ -38,3 +38,7 @@ a {
 ul {
   list-style-type: none;
 }
+
+.btn-close:hover {
+  background-color: #b50f23;
+}
