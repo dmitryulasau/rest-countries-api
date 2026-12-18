@@ -1,13 +1,21 @@
-:root {
-  /* Colors */
-  --bg-light: #f4f7fa;
-  --bg-dark: #0b1120;
-  --bg-card-light: #dee2e6;
-  --bg-secondary-light: #f8fafc;
-  --bg-secondary-dark: #1e293b;
-  --text-light: #121212;
-  --text-dark: #e2e8f0;
-  --error: #b50f23;
+:root,
+[data-bs-theme="light"] {
+  --page-bg: #f4f7fa;
+  --card-bg: #dee2e6;
+  --text-color: #212529;
+  --bg-hover: #f1f3f5;
+}
+
+[data-bs-theme="dark"] {
+  --page-bg: #212529;
+  --card-bg: #2c3236;
+  --text-color: #f1f5f9;
+  --bg-hover: #495057;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--text-color);
 }
 
 * {
@@ -16,7 +24,6 @@
 
 body {
   font-family: "Roboto", sans-serif;
-  background-color: var(--bg-light);
 }
 
 main {
@@ -41,4 +48,8 @@ ul {
 
 .btn-close:hover {
   background-color: #b50f23;
+}
+
+#theme-toggle {
+  cursor: pointer;
 }

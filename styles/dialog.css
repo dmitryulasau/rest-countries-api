@@ -7,6 +7,10 @@
   overflow: hidden;
 }
 
+.dialog-body {
+  background-color: var(--card-bg);
+}
+
 .dialog[open] {
   display: flex;
   flex-direction: column;

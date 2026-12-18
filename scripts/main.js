@@ -58,6 +58,7 @@ function applyFilters() {
   renderCountries(result);
 }
 
+// DIALOG
 function renderCountryDetails(country) {
   dialogTitle.textContent = country.code;
 
@@ -68,7 +69,7 @@ function renderCountryDetails(country) {
     for (const code of country.borders) {
       const border = allCountries.find((item) => item.code === code);
       const name = border ? border.name : code;
-      borders += `<li class="bg-muted-inverse rounded-2 px-6 py-2">${name}</li>`;
+      borders += `<li class="bg-4 rounded-2 px-6 py-2">${name}</li>`;
     }
   }
 
@@ -141,5 +142,18 @@ async function main() {
     loading.classList.add("visually-hidden");
   }
 }
+
+// THEME
+const themeToggle = document.getElementById("theme-toggle");
+
+const savedTheme = localStorage.getItem("theme") || "light";
+document.documentElement.setAttribute("data-bs-theme", savedTheme);
+themeToggle.checked = savedTheme === "dark";
+
+themeToggle.addEventListener("change", () => {
+  const theme = themeToggle.checked ? "dark" : "light";
+  document.documentElement.setAttribute("data-bs-theme", theme);
+  localStorage.setItem("theme", theme);
+});
 
 main();
