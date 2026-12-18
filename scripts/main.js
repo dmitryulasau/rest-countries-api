@@ -69,7 +69,8 @@ function renderCountryDetails(country) {
     for (const code of country.borders) {
       const border = allCountries.find((item) => item.code === code);
       const name = border ? border.name : code;
-      borders += `<li class="bg-4 rounded-2 px-6 py-2">${name}</li>`;
+      const emoji = border ? border.flagemoji : "";
+      borders += `<li><button type="button" class="btn-solid theme-inverse" data-border-code="${code}">${emoji} ${name}</button></li>`;
     }
   }
 
@@ -109,7 +110,8 @@ function renderCountryDetails(country) {
     </div>
   `;
 
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
+  dialogBody.scrollTop = 0;
 }
 
 list.addEventListener("click", (event) => {
@@ -132,16 +134,13 @@ dialog.addEventListener("click", (event) => {
 searchInput.addEventListener("input", applyFilters);
 regionSelect.addEventListener("change", applyFilters);
 
-async function main() {
-  try {
-    allCountries = await getCountries();
-    renderCountries(allCountries);
-  } catch (error) {
-    errorMessage.textContent = "Could not load countries. Please try again later.";
-  } finally {
-    loading.classList.add("visually-hidden");
-  }
-}
+dialogBody.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-border-code]");
+  if (!button) return;
+
+  const country = allCountries.find((item) => item.code === button.dataset.borderCode);
+  if (country) renderCountryDetails(country);
+});
 
 // THEME
 const themeToggle = document.getElementById("theme-toggle");
@@ -155,5 +154,16 @@ themeToggle.addEventListener("change", () => {
   document.documentElement.setAttribute("data-bs-theme", theme);
   localStorage.setItem("theme", theme);
 });
+
+async function main() {
+  try {
+    allCountries = await getCountries();
+    renderCountries(allCountries);
+  } catch (error) {
+    errorMessage.textContent = "Could not load countries. Please try again later.";
+  } finally {
+    loading.classList.add("visually-hidden");
+  }
+}
 
 main();

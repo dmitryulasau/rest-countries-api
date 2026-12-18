@@ -3,6 +3,7 @@ const url = "https://countries.dev/countries";
 function countryData(country) {
   return {
     flag: country.flags.svg,
+    flagemoji: country.flag,
     name: country.name,
     nativeName: country.nativeName,
     population: country.population,

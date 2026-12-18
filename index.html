@@ -27,6 +27,7 @@
     <script type="module" src="./scripts/main.js" defer></script>
     <!-- FAVICON -->
     <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon" />
+    <script type="module" src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"></script>
     <title>REST Countries API</title>
   </head>
   <body>
@@ -34,7 +35,14 @@
     <header class="header">
       <div class="container d-flex py-6 justify-content-between border-bottom">
         <a href="./index.html" class="d-flex align-items-center gap-4">
-          <img src="./assets/icon-globe.png" alt="Globe Icon" width="48" />
+          <dotlottie-player
+            src="https://lottie.host/8511ec8f-4788-44b4-8788-1de24a214e45/4wqWpiv8xp.lottie"
+            background="transparent"
+            speed="1"
+            style="width: 80px; height: 80px"
+            loop
+            autoplay
+          ></dotlottie-player>
           <h1 class="fw-bold fs-xl">Countries Explorer</h1>
         </a>
 
