@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "Last Christmas";
+  src: url("../assets/fonts/LastChristmas-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Last Christmas";
+  src: url("../assets/fonts/LastChristmas-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+.xmas-dialog {
+  width: min(600px, 92vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(160deg, #b91c1c, #7f1d1d 55%, #14532d);
+}
+
+.xmas-dialog::backdrop {
+  background: rgba(10, 30, 20, 0.85);
+}
+
+.xmas-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.xmas-title {
+  font-family: "Last Christmas", cursive;
+  font-size: clamp(1.5rem, 6vw, 3rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.xmas-message {
+  font-family: "Last Christmas", cursive;
+  font-size: clamp(1.1rem, 4.5vw, 2rem);
+  margin: 0;
+}
+
+.xmas-animation {
+  width: min(400px, 80vw, 40vh);
+  aspect-ratio: 1;
+}
+
+.xmas-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff, transparent), radial-gradient(2px 2px at 90px 80px, #fff, transparent),
+    radial-gradient(4px 4px at 150px 20px, #fff, transparent),
+    radial-gradient(2px 2px at 60px 150px, #fff, transparent),
+    radial-gradient(3px 3px at 170px 120px, #fff, transparent);
+  background-size: 200px 200px;
+  animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    background-position: 0 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow {
+    animation: none;
+  }
+}

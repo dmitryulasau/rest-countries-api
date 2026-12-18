@@ -9,6 +9,8 @@ const regionSelect = document.getElementById("region-filter");
 const dialog = document.getElementById("invokerDialog");
 const dialogTitle = document.getElementById("invokerDialogLabel");
 const dialogBody = document.getElementById("dialogBody");
+// XMAS
+const christmasDialog = document.getElementById("christmasDialog");
 
 let allCountries = [];
 
@@ -51,6 +53,12 @@ function renderCountries(countries) {
 }
 
 function applyFilters() {
+  // XMAS
+  if (searchInput.value.trim().toLowerCase() === "north pole") {
+    if (!christmasDialog.open) christmasDialog.showModal();
+    return;
+  }
+
   let result = searchCountries(allCountries, searchInput.value);
   result = regionFilter(result, regionSelect.value);
 
@@ -140,6 +148,13 @@ dialogBody.addEventListener("click", (event) => {
 
   const country = allCountries.find((item) => item.code === button.dataset.borderCode);
   if (country) renderCountryDetails(country);
+});
+
+document.getElementById("closeChristmas").addEventListener("click", () => christmasDialog.close());
+
+christmasDialog.addEventListener("close", () => {
+  searchInput.value = "";
+  applyFilters();
 });
 
 // THEME

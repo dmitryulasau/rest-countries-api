@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="./styles/icons.css" />
     <link rel="stylesheet" href="./styles/card.css" />
     <link rel="stylesheet" href="./styles/dialog.css" />
+    <link rel="stylesheet" href="./styles/xmas.css" />
     <!-- SCRIPT -->
     <script type="module" src="./scripts/main.js" defer></script>
     <!-- FAVICON -->
@@ -109,5 +110,49 @@
         <button type="button" class="btn-solid theme-secondary" id="closeDialogBtn">Back</button>
       </div>
     </dialog>
+
+    <!-- CHRISTMAS  -->
+    <dialog class="xmas-dialog" id="christmasDialog">
+      <div class="xmas-snow" aria-hidden="true"></div>
+
+      <div class="xmas-content">
+        <h2 class="xmas-title">Greetings from the North Pole!</h2>
+        <p class="xmas-message">Merry Christmas and a Happy New Year!</p>
+        <p class="xmas-message">Harry Scholas! 🙃</p>
+
+        <dotlottie-player
+          class="xmas-animation"
+          src="https://lottie.host/488e212f-2fa8-4bd1-88be-4b07e705de78/GUL0QNK1o7.lottie"
+          background="transparent"
+          speed="1"
+          loop
+          autoplay
+        ></dotlottie-player>
+
+        <button type="button" class="btn-solid theme-secondary fw-bold" id="closeChristmas">BACK TO THE 🌍</button>
+      </div>
+    </dialog>
   </body>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div
+      class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 py-6 border-top"
+    >
+      <p class="mb-0">
+        &copy; <span id="year"></span> Countries Explorer &#124; Built by
+        <a href="https://github.com/dmitryulasau" target="_blank" rel="noopener noreferrer"
+          ><strong>Dmitry Ulasau</strong></a
+        >
+      </p>
+
+      <p class="mb-0">
+        Data from
+        <a href="https://countries.dev/" target="_blank" rel="noopener noreferrer"><strong>countries.dev</strong></a>
+        &#124; Challenge by
+        <a href="https://www.frontendmentor.io" target="_blank" rel="noopener noreferrer"
+          ><strong>Frontend Mentor</strong></a
+        >
+      </p>
+    </div>
+  </footer>
 </html>
