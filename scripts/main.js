@@ -181,4 +181,31 @@ async function main() {
   }
 }
 
+const song = document.getElementById("song");
+const button = document.getElementById("music-toggle");
+
+// Try autoplay
+async function playMusic() {
+  try {
+    await song.play();
+    button.textContent = "Pause music";
+  } catch (error) {
+    console.log("Autoplay was blocked. Waiting for user interaction.");
+    button.textContent = "Play music";
+  }
+}
+
+// Toggle music
+button.addEventListener("click", async () => {
+  if (song.paused) {
+    await playMusic();
+  } else {
+    song.pause();
+    button.textContent = "Play music";
+  }
+});
+
+// Attempt autoplay when the page loads
+playMusic();
+
 main();
