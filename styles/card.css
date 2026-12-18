@@ -7,4 +7,12 @@
 
 .card {
   background-color: var(--bg-card-light);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  outline: 3px #6fc7ff solid;
+  background-color: #f1f3f5;
 }

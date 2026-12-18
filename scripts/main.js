@@ -16,7 +16,7 @@ let allCountries = [];
 function createCountryCard(country) {
   return `
         <li class="g-col-12 sm:g-col-6 md:g-col-4 xl:g-col-3">
-            <a href="#" class="card shadow-sm country-card h-100">
+            <a href="#" class="card shadow-sm country-card h-100 hover-lift">
               <div class="card-body">
                 <img src="${country.flag}" class="flag border-0" alt="Flag of ${country.name}" loading="lazy" />
                 <h2 class="mt-2 mb-0 fw-bold">${country.name}</h2>
